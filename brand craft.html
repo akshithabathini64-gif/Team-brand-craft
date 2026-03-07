@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrandPulse AI | The Complete AI Branding Ecosystem</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                            950: '#2e1065',
+                        },
+                        dark: '#0B0F19',
+                        darker: '#06080D'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Text Gradients */
+        .text-gradient {
+            background: linear-gradient(to right, #a855f7, #3b82f6, #14b8a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-brand {
+            background: linear-gradient(to right, #c4b5fd, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glow effects */
+        .glow-bg {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Mock UI Elements */
+        .conic-pie {
+            background: conic-gradient(
+                #8b5cf6 0% 45%, 
+                #3b82f6 45% 75%, 
+                #14b8a6 75% 90%, 
+                #475569 90% 100%
+            );
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-brand-500 selection:text-white">
+
+    <!-- Background Ambient Glows -->
+    <div class="glow-bg top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="glow-bg top-1/4 right-0 translate-x-1/2"></div>
+    <div class="glow-bg bottom-1/4 left-0 -translate-x-1/2 bg-blue-500/10"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-slate-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/30">
+                        <i class="fa-solid fa-wave-square text-white text-sm"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight">BrandPulse <span class="text-brand-400">AI</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#identity" class="text-slate-300 hover:text-white text-sm font-medium transition-colors">Identity</a>
+                    <a href="#analyzer" class="text-slate-300 hover:text-white text-sm font-medium transition-colors">Analyzer</a>
+                    <a href="#consistency" class="text-slate-300 hover:text-white text-sm font-medium transition-colors">Consistency</a>
+                    <div class="relative group">
+                        <button class="text-slate-300 hover:text-white text-sm font-medium transition-colors flex items-center gap-1">
+                            More <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute top-full right-0 mt-2 w-48 glass-card rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="#content" class="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800/50">Content Gen</a>
+                            <a href="#engagement" class="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800/50">Engagement</a>
+                            <a href="#roadmap" class="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800/50">Roadmap</a>
+                            <a href="#budget" class="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800/50">Budget Planner</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA & Login -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Log in</a>
+                    <a href="#cta" class="bg-white text-darker hover:bg-slate-200 px-5 py-2.5 rounded-full text-sm font-bold transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)]">
+                        Get Early Access
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-slate-800 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#identity" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800 rounded-md">Identity Generator</a>
+                <a href="#analyzer" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800 rounded-md">Competitor Analysis</a>
+                <a href="#consistency" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800 rounded-md">Consistency Check</a>
+                <a href="#content" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800 rounded-md">Content Gen</a>
+                <a href="#roadmap" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800 rounded-md">Roadmap</a>
+                <a href="#cta" class="block px-3 py-2 mt-4 text-center text-base font-bold bg-brand-600 text-white rounded-md">Get Access</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-40 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-brand-500/30 mb-8 animate-fade-in">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                    </span>
+                    <span class="text-xs font-medium text-brand-200 uppercase tracking-wider">BrandPulse AI v2.0 is live</span>
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight max-w-5xl mx-auto reveal">
+                    Your Complete <br class="hidden md:block">
+                    <span class="text-gradient">AI Branding Ecosystem.</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto mb-10 reveal" style="transition-delay: 100ms;">
+                    From identity creation to market dominance. Generate, analyze, and scale your brand with the power of artificial intelligence in seconds, not months.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 reveal" style="transition-delay: 200ms;">
+                    <a href="#identity" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-darker font-bold text-lg hover:scale-105 transition-transform shadow-[0_0_20px_rgba(255,255,255,0.15)]">
+                        Start Building Free
+                    </a>
+                    <a href="#roadmap" class="w-full sm:w-auto px-8 py-4 rounded-full glass hover:bg-slate-800 font-medium text-lg text-white transition-colors flex items-center justify-center gap-2">
+                        View Roadmap <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Abstract Hero Visual -->
+                <div class="mt-20 relative max-w-5xl mx-auto reveal" style="transition-delay: 300ms;">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-transparent to-transparent z-10 h-full w-full"></div>
+                    <div class="glass-card rounded-2xl p-4 md:p-8 relative overflow-hidden border border-slate-700/50">
+                        <!-- Decorative UI overlay -->
+                        <div class="flex items-center justify-between mb-6 border-b border-slate-700/50 pb-4">
+                            <div class="flex gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                            </div>
+                            <div class="text-xs text-slate-500 font-mono">dashboard_overview.ai</div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-[400px]">
+                            <div class="col-span-1 md:col-span-2 space-y-4">
+                                <div class="h-32 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center p-6 gap-4 animate-float" style="animation-delay: 0s;">
+                                    <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-brand-500 to-fuchsia-500 p-[2px]">
+                                        <div class="w-full h-full bg-darker rounded-full flex items-center justify-center">
+                                            <i class="fa-solid fa-robot text-brand-400 text-xl"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="h-4 w-32 bg-slate-700 rounded mb-2"></div>
+                                        <div class="h-3 w-48 bg-slate-700/50 rounded"></div>
+                                    </div>
+                                </div>
+                                <div class="h-48 rounded-xl bg-slate-800/50 border border-slate-700/50 p-6 relative overflow-hidden">
+                                    <div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-blue-500/20 to-transparent"></div>
+                                    <!-- Fake Chart -->
+                                    <div class="flex items-end h-full gap-2 pb-2">
+                                        <div class="w-1/6 bg-brand-500/40 rounded-t h-[40%] hover:bg-brand-500 transition-colors"></div>
+                                        <div class="w-1/6 bg-brand-500/40 rounded-t h-[60%] hover:bg-brand-500 transition-colors"></div>
+                                        <div class="w-1/6 bg-brand-500/40 rounded-t h-[30%] hover:bg-brand-500 transition-colors"></div>
+                                        <div class="w-1/6 bg-brand-500/40 rounded-t h-[80%] hover:bg-brand-500 transition-colors"></div>
+                                        <div class="w-1/6 bg-brand-500/40 rounded-t h-[50%] hover:bg-brand-500 transition-colors"></div>
+                                        <div class="w-1/6 bg-brand-500 rounded-t h-[90%] shadow-[0_0_15px_rgba(139,92,246,0.5)]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-span-1 space-y-4 hidden md:block">
+                                <div class="h-24 rounded-xl bg-slate-800/50 border border-slate-700/50 p-4 animate-float" style="animation-delay: 1s;">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <div class="h-3 w-16 bg-slate-700 rounded"></div>
+                                        <div class="text-green-400 text-xs">+12%</div>
+                                    </div>
+                                    <div class="h-6 w-24 bg-slate-600 rounded"></div>
+                                </div>
+                                <div class="h-56 rounded-xl bg-slate-800/50 border border-slate-700/50 p-4 flex flex-col justify-between">
+                                    <div class="space-y-3">
+                                        <div class="h-2 w-full bg-slate-700 rounded"></div>
+                                        <div class="h-2 w-4/5 bg-slate-700 rounded"></div>
+                                        <div class="h-2 w-full bg-slate-700 rounded"></div>
+                                    </div>
+                                    <div class="w-full h-10 rounded-lg bg-gradient-to-r from-brand-600 to-blue-600 mt-auto flex items-center justify-center">
+                                        <div class="h-2 w-12 bg-white/50 rounded"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 1: AI Brand Identity Generator -->
+        <section id="identity" class="py-24 relative overflow-hidden border-t border-slate-800/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <!-- Text Content -->
+                    <div class="lg:w-1/2 reveal text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-sm font-semibold mb-6">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Module 01
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4">Instant Visual Creation</h2>
+                        <h3 class="text-xl text-brand-300 font-medium mb-6">AI Brand Identity Generator</h3>
+                        <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+                            Stop staring at blank canvases. Type a simple prompt describing your vision, and our neural engine instantly generates a complete, cohesive brand book. Logos, precise color palettes, and typography hierarchies—ready for production in seconds.
+                        </p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3 text-slate-300">
+                                <i class="fa-solid fa-check text-brand-400 mt-1"></i>
+                                <span>Generate vector-ready logos in infinite variations.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-300">
+                                <i class="fa-solid fa-check text-brand-400 mt-1"></i>
+                                <span>Psychology-backed color palette generation.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-300">
+                                <i class="fa-solid fa-check text-brand-400 mt-1"></i>
+                                <span>Automated typography pairing and scaling rules.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Visual -->
+                    <div class="lg:w-1/2 w-full reveal">
+                        <div class="glass-card rounded-2xl p-6 relative">
+                            <!-- Prompt Input Mock -->
+                            <div class="bg-slate-900 rounded-lg p-3 mb-6 flex items-center border border-slate-700 focus-within:border-brand-500 transition-colors shadow-inner">
+                                <i class="fa-solid fa-terminal text-slate-500 mr-3"></i>
+                                <div class="text-slate-300 text-sm font-mono border-r-2 border-brand-500 pr-1 animate-pulse">A modern, eco-friendly fintech startup targeting Gen Z</div>
+                            </div>
+
+                            <!-- Generated Assets Mock -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <!-- Logo Area -->
+                                <div class="col-span-2 bg-slate-800/50 rounded-xl h-40 flex items-center justify-center border border-slate-700/50 relative overflow-hidden group">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 bg-gradient-to-tr from-green-400 to-emerald-600 rounded-lg transform rotate-45 flex items-center justify-center shadow-lg">
+                                            <div class="w-6 h-6 bg-white rounded-sm transform -rotate-45"></div>
+                                        </div>
+                                        <span class="text-2xl font-bold tracking-tight text-white">EcoVault</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Colors Area -->
+                                <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/50">
+                                    <div class="text-xs text-slate-500 mb-3 uppercase tracking-wider font-semibold">Primary Palette</div>
+                                    <div class="flex h-12 rounded-lg overflow-hidden shadow-inner">
+                                        <div class="w-1/4 bg-[#10b981] group relative cursor-pointer"><span class="absolute inset-0 flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100 font-mono bg-black/50 transition-opacity">#10B981</span></div>
+                                        <div class="w-1/4 bg-[#059669] group relative cursor-pointer"><span class="absolute inset-0 flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100 font-mono bg-black/50 transition-opacity">#059669</span></div>
+                                        <div class="w-1/4 bg-[#0f172a] group relative cursor-pointer"><span class="absolute inset-0 flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100 font-mono bg-black/50 transition-opacity">#0F172A</span></div>
+                                        <div class="w-1/4 bg-[#f8fafc] group relative cursor-pointer"><span class="absolute inset-0 flex items-center justify-center text-[10px] text-dark opacity-0 group-hover:opacity-100 font-mono bg-black/10 transition-opacity">#F8FAFC</span></div>
+                                    </div>
+                                </div>
+
+                                <!-- Typography Area -->
+                                <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/50 flex flex-col justify-center">
+                                    <div class="text-xs text-slate-500 mb-2 uppercase tracking-wider font-semibold">Typography</div>
+                                    <div class="font-sans text-xl font-bold text-white mb-1">Plus Jakarta Sans</div>
+                                    <div class="font-serif text-sm text-slate-400">Inter Regular</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 2: Competitor Brand Analyzer -->
+        <section id="analyzer" class="py-24 relative overflow-hidden bg-slate-900/50 border-t border-slate-800/50">
+            <div class="glow-bg top-1/2 right-0 bg-blue-500/10"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row-reverse items-center gap-16">
+                    
+                    <!-- Text Content -->
+                    <div class="lg:w-1/2 reveal text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-semibold mb-6">
+                            <i class="fa-solid fa-radar"></i> Module 02
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4">Market Intelligence</h2>
+                        <h3 class="text-xl text-blue-300 font-medium mb-6">Competitor Brand Analyzer</h3>
+                        <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+                            Outsmart the competition with data, not guesswork. Our AI deep-scans your rivals' messaging, visual positioning, and audience sentiment across the web to identify your unique, uncontested market gap.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="glass p-4 rounded-xl border-slate-700/50">
+                                <i class="fa-solid fa-bullseye text-blue-400 text-xl mb-2"></i>
+                                <h4 class="font-semibold text-white mb-1">Positioning Map</h4>
+                                <p class="text-sm text-slate-400">Visualize exactly where competitors overlap and where open territory lies.</p>
+                            </div>
+                            <div class="glass p-4 rounded-xl border-slate-700/50">
+                                <i class="fa-solid fa-comment-dots text-fuchsia-400 text-xl mb-2"></i>
+                                <h4 class="font-semibold text-white mb-1">Sentiment Scan</h4>
+                                <p class="text-sm text-slate-400">Analyze reviews and social chatter to find competitor weaknesses.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual -->
+                    <div class="lg:w-1/2 w-full reveal">
+                        <div class="glass-card rounded-2xl p-6 relative h-[400px] flex flex-col">
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="text-sm font-semibold text-white">Market Positioning Analysis</div>
+                                <div class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded text-xs font-mono">Live Sync</div>
+                            </div>
+                            
+                            <!-- Radar/Scatter Plot Concept -->
+                            <div class="flex-grow relative border-l border-b border-slate-600/50 ml-4 mb-4">
+                                <!-- Axes Labels -->
+                                <div class="absolute -left-10 top-1/2 -translate-y-1/2 -rotate-90 text-xs text-slate-500 uppercase tracking-widest">Premium</div>
+                                <div class="absolute left-1/2 -bottom-6 -translate-x-1/2 text-xs text-slate-500 uppercase tracking-widest">Playful</div>
+                                
+                                <!-- Grid Lines -->
+                                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:25%_25%]"></div>
+                                
+                                <!-- Data Points -->
+                                <div class="absolute top-[20%] left-[30%] w-4 h-4 rounded-full bg-slate-500 shadow-[0_0_10px_rgba(100,116,139,0.5)] cursor-pointer group">
+                                    <div class="absolute top-6 left-1/2 -translate-x-1/2 w-max bg-slate-800 text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity z-10">Competitor A</div>
+                                </div>
+                                <div class="absolute top-[60%] left-[70%] w-6 h-6 rounded-full bg-slate-600 shadow-[0_0_10px_rgba(71,85,105,0.5)] cursor-pointer group">
+                                    <div class="absolute top-8 left-1/2 -translate-x-1/2 w-max bg-slate-800 text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity z-10">Competitor B</div>
+                                </div>
+                                <div class="absolute top-[40%] left-[80%] w-3 h-3 rounded-full bg-slate-500 cursor-pointer group">
+                                    <div class="absolute top-5 left-1/2 -translate-x-1/2 w-max bg-slate-800 text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity z-10">Competitor C</div>
+                                </div>
+                                
+                                <!-- Your Brand (The Gap) -->
+                                <div class="absolute top-[30%] left-[55%] flex items-center justify-center animate-pulse-slow">
+                                    <div class="w-16 h-16 rounded-full border border-brand-500/50 bg-brand-500/10 absolute"></div>
+                                    <div class="w-5 h-5 rounded-full bg-brand-500 shadow-[0_0_20px_rgba(139,92,246,0.8)] z-10 relative cursor-pointer group">
+                                        <div class="absolute top-7 left-1/2 -translate-x-1/2 w-max bg-brand-600 text-white font-bold text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity z-20">Your Brand Gap</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 3: Brand Consistency Checker -->
+        <section id="consistency" class="py-24 relative overflow-hidden border-t border-slate-800/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2 reveal text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-sm font-semibold mb-6">
+                            <i class="fa-solid fa-shield-halved"></i> Module 03
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4">Multi-Platform Harmony</h2>
+                        <h3 class="text-xl text-teal-300 font-medium mb-6">Brand Consistency Checker</h3>
+                        <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+                            Never go off-brand again. Our AI continuously audits your website, social profiles, and ad campaigns to ensure your tone of voice and visual assets align perfectly across every touchpoint.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 glass rounded-lg border border-slate-700/50">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-brands fa-twitter text-slate-300 text-xl w-6"></i>
+                                    <span class="font-medium text-slate-200">Social Media Bio & Tone</span>
+                                </div>
+                                <span class="text-emerald-400 text-sm font-bold bg-emerald-400/10 px-2 py-1 rounded">100% Aligned</span>
+                            </div>
+                            <div class="flex items-center justify-between p-4 glass rounded-lg border border-slate-700/50">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-globe text-slate-300 text-xl w-6"></i>
+                                    <span class="font-medium text-slate-200">Website Typography Setup</span>
+                                </div>
+                                <span class="text-emerald-400 text-sm font-bold bg-emerald-400/10 px-2 py-1 rounded">100% Aligned</span>
+                            </div>
+                            <div class="flex items-center justify-between p-4 glass rounded-lg border border-red-500/30 bg-red-500/5 relative overflow-hidden">
+                                <div class="absolute left-0 top-0 bottom-0 w-1 bg-red-500"></div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-envelope-open-text text-slate-300 text-xl w-6"></i>
+                                    <span class="font-medium text-slate-200">Newsletter Hex Codes</span>
+                                </div>
+                                <span class="text-red-400 text-sm font-bold bg-red-400/10 px-2 py-1 rounded flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> Fix Required</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2 w-full reveal flex justify-center">
+                        <div class="relative w-full max-w-md">
+                            <!-- Main Scan UI -->
+                            <div class="glass-card rounded-2xl p-6 relative z-10 border border-teal-500/30 shadow-[0_0_30px_rgba(20,184,166,0.1)]">
+                                <div class="text-center mb-6">
+                                    <div class="w-20 h-20 mx-auto border-4 border-slate-700 rounded-full flex items-center justify-center relative mb-3">
+                                        <!-- Fake Progress ring -->
+                                        <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="46" fill="transparent" stroke="#14b8a6" stroke-width="8" stroke-dasharray="289" stroke-dashoffset="40" class="transition-all duration-1000"></circle>
+                                        </svg>
+                                        <span class="text-2xl font-bold text-white">86%</span>
+                                    </div>
+                                    <h4 class="text-white font-semibold">Overall Health Score</h4>
+                                    <p class="text-xs text-slate-400">Scanning 4 connected platforms...</p>
+                                </div>
+
+                                <button class="w-full py-3 rounded-lg bg-teal-500/20 text-teal-400 font-semibold border border-teal-500/50 hover:bg-teal-500 hover:text-white transition-colors">
+                                    Run Full Audit
+                                </button>
+                            </div>
+
+                            <!-- Decorative background elements representing platforms -->
+                            <div class="absolute -right-12 -top-12 glass w-32 h-32 rounded-xl border border-slate-700/50 flex flex-col items-center justify-center p-4 transform rotate-12 -z-10 animate-float">
+                                <i class="fa-brands fa-instagram text-3xl text-slate-400 mb-2"></i>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden"><div class="w-full h-full bg-emerald-400"></div></div>
+                            </div>
+                            <div class="absolute -left-8 -bottom-8 glass w-40 h-24 rounded-xl border border-slate-700/50 flex flex-col justify-center p-4 transform -rotate-6 -z-10 animate-float" style="animation-delay: 1.5s;">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="fa-brands fa-google text-lg text-slate-400"></i>
+                                    <span class="text-xs text-slate-300 font-medium">Ads Network</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden"><div class="w-3/4 h-full bg-yellow-400"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 4: AI Content & Caption Generator -->
+        <section id="content" class="py-24 relative overflow-hidden bg-slate-900/50 border-t border-slate-800/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row-reverse items-center gap-16">
+                    <div class="lg:w-1/2 reveal text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-400 text-sm font-semibold mb-6">
+                            <i class="fa-solid fa-pen-nib"></i> Module 04
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4">Trend-Based Engagement</h2>
+                        <h3 class="text-xl text-fuchsia-300 font-medium mb-6">AI Content & Caption Generator</h3>
+                        <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+                            Create posts that actually resonate. Our generative engine taps into real-time social trends and marries them with your predefined brand voice to output highly engaging, platform-specific copy.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="px-3 py-1 glass rounded-full text-xs text-slate-300 border-slate-700">#Trending Audio</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-slate-300 border-slate-700">LinkedIn Thought Leadership</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-slate-300 border-slate-700">Instagram Hooks</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-slate-300 border-slate-700">Twitter Threads</span>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2 w-full reveal">
+                        <!-- Chat Interface Concept -->
+                        <div class="glass-card rounded-2xl overflow-hidden border border-slate-700/50 flex flex-col h-[450px]">
+                            <!-- Header -->
+                            <div class="bg-slate-800/80 p-4 border-b border-slate-700/50 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-sparkles text-white text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">CopyWriter.AI</div>
+                                        <div class="text-[10px] text-fuchsia-400">Brand Voice: Witty & Professional</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-ellipsis-vertical text-slate-500 cursor-pointer"></i>
+                            </div>
+                            
+                            <!-- Chat Area -->
+                            <div class="flex-grow p-4 space-y-4 overflow-hidden relative">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent z-10 pointer-events-none top-1/2"></div>
+                                
+                                <!-- User Prompt -->
+                                <div class="flex justify-end">
+                                    <div class="bg-brand-600 text-white text-sm rounded-2xl rounded-tr-sm p-3 max-w-[85%] shadow-md">
+                                        Write a LinkedIn hook about our new sustainable packaging, tie it to the current trend of "quiet luxury".
+                                    </div>
+                                </div>
+                                
+                                <!-- AI Typing -->
+                                <div class="flex justify-start">
+                                    <div class="glass text-slate-300 text-sm rounded-2xl rounded-tl-sm p-4 max-w-[90%] border border-slate-700/50 relative">
+                                        <p class="mb-3"><span class="font-semibold text-white">Draft 1: The Counter-Intuitive Approach</span></p>
+                                        <p class="text-slate-400 mb-2">Loud unboxing experiences are dead. Welcome to the era of 'quiet sustainability'. 🌿📦</p>
+                                        <p class="text-slate-400">While competitors are printing their logos bigger, we just redesigned our entire packaging to be 100% biodegradable and completely unbranded. True luxury doesn't scream; it sustains. Here's why we made the switch... 👇</p>
+                                        
+                                        <div class="mt-4 pt-3 border-t border-slate-700/50 flex gap-2">
+                                            <button class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300 hover:text-white"><i class="fa-regular fa-copy"></i> Copy</button>
+                                            <button class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300 hover:text-white"><i class="fa-solid fa-rotate-right"></i> Regenerate</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Input Area -->
+                            <div class="p-3 bg-slate-800/50 border-t border-slate-700/50">
+                                <div class="relative">
+                                    <input type="text" placeholder="Describe the post you need..." class="w-full bg-slate-900 border border-slate-700 rounded-full py-2 pl-4 pr-10 text-sm text-white focus:outline-none focus:border-fuchsia-500 transition-colors disabled:opacity-50" disabled>
+                                    <button class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500" disabled>
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 5: Audience Engagement Analyzer -->
+        <section id="engagement" class="py-24 relative overflow-hidden border-t border-slate-800/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2 reveal text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-semibold mb-6">
+                            <i class="fa-solid fa-chart-line"></i> Module 05
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4">Data-Driven Growth</h2>
+                        <h3 class="text-xl text-orange-300 font-medium mb-6">Audience Engagement Analyzer</h3>
+                        <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+                            Stop guessing what works. Our predictive analytics engine decodes user interactions across campaigns to tell you precisely which visual styles, tones, and topics drive the highest conversion rates for your specific demographic.
+                        </p>
+                        
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-start gap-4 p-4 glass rounded-xl">
+                                <div class="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-eye text-orange-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold mb-1">Attention Heatmaps</h4>
+                                    <p class="text-sm text-slate-400">See exactly which parts of your brand assets capture the most visual focus.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4 glass rounded-xl">
+                                <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-arrow-trend-up text-green-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold mb-1">Conversion Prediction</h4>
+                                    <p class="text-sm text-slate-400">AI forecasts the ROI of an asset before you even hit publish.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2 w-full reveal">
+                        <div class="glass-card rounded-2xl p-6 relative">
+                            <div class="flex justify-between items-end mb-6">
+                                <div>
+                                    <div class="text-slate-400 text-sm mb-1">Engagement Velocity</div>
+                                    <div class="text-3xl font-bold text-white">4.2x <span class="text-sm text-emerald-400 font-normal"><i class="fa-solid fa-arrow-up"></i> 18%</span></div>
+                                </div>
+                                <select class="bg-slate-800 border border-slate-700 text-xs text-slate-300 rounded px-2 py-1 outline-none">
+                                    <option>Last 30 Days</option>
+                                </select>
+                            </div>
+
+                            <!-- SVG Chart Concept -->
+                            <div class="w-full h-48 relative border-b border-slate-700/50 mb-4">
+                                <!-- Grid -->
+                                <div class="absolute inset-0 flex flex-col justify-between py-2">
+                                    <div class="w-full border-t border-slate-800/50"></div>
+                                    <div class="w-full border-t border-slate-800/50"></div>
+                                    <div class="w-full border-t border-slate-800/50"></div>
+                                </div>
+                                
+                                <!-- Line Graph (Hand-coded SVG) -->
+                                <svg class="w-full h-full absolute inset-0 overflow-visible" preserveAspectRatio="none" viewBox="0 0 100 100">
+                                    <!-- Gradient definition -->
+                                    <defs>
+                                        <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#f97316" stop-opacity="0.3"></stop>
+                                            <stop offset="100%" stop-color="#f97316" stop-opacity="0"></stop>
+                                        </linearGradient>
+                                    </defs>
+                                    
+                                    <!-- Area -->
+                                    <path d="M0,80 Q20,60 40,70 T80,30 T100,20 L100,100 L0,100 Z" fill="url(#chartGrad)"></path>
+                                    
+                                    <!-- Line -->
+                                    <path d="M0,80 Q20,60 40,70 T80,30 T100,20" fill="none" stroke="#f97316" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+                                    
+                                    <!-- Data Points -->
+                                    <circle cx="40" cy="70" r="2" fill="#fff" stroke="#f97316" stroke-width="1"></circle>
+                                    <circle cx="80" cy="30" r="3" fill="#fff" stroke="#f97316" stroke-width="1" class="animate-ping"></circle>
+                                    <circle cx="80" cy="30" r="2" fill="#fff" stroke="#f97316" stroke-width="1"></circle>
+                                </svg>
+
+                                <!-- Tooltip Mockup -->
+                                <div class="absolute top-[20%] left-[80%] -translate-x-1/2 -translate-y-full mb-2 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs text-white z-10 whitespace-nowrap shadow-lg">
+                                    "Minimalist Campaign"<br><span class="text-orange-400 font-bold">+84% Interaction</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between text-xs text-slate-500 px-2">
+                                <span>Week 1</span>
+                                <span>Week 2</span>
+                                <span>Week 3</span>
+                                <span>Week 4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 6: Brand Growth Roadmap Planner -->
+        <section id="roadmap" class="py-24 relative overflow-hidden bg-slate-900/50 border-t border-slate-800/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row-reverse items-center gap-16">
+                    <div class="lg:w-1/2 reveal text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-sm font-semibold mb-6">
+                            <i class="fa-solid fa-map"></i> Module 06
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4">Step-by-Step Strategy</h2>
+                        <h3 class="text-xl text-indigo-300 font-medium mb-6">Brand Growth Roadmap Planner</h3>
+                        <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+                            Consider this your personal AI Chief Marketing Officer. Input your goals, and BrandPulse generates a customized, actionable 30, 60, and 90-day execution plan to systematically scale your brand's visibility and authority.
+                        </p>
+                        <button class="px-6 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-colors shadow-[0_0_15px_rgba(79,70,229,0.4)]">
+                            Generate My Roadmap
+                        </button>
+                    </div>
+                    
+                    <div class="lg:w-1/2 w-full reveal">
+                        <div class="glass-card rounded-2xl p-6 relative">
+                            <div class="text-sm font-semibold text-white mb-6 border-b border-slate-700/50 pb-2">Q3 Growth Execution Plan</div>
+                            
+                            <!-- Vertical Timeline Concept -->
+                            <div class="relative border-l-2 border-slate-700 ml-3 space-y-8">
+                                <!-- Day 30 -->
+                                <div class="relative pl-6">
+                                    <div class="absolute w-4 h-4 rounded-full bg-indigo-500 border-4 border-[#0F172A] -left-[9px] top-1"></div>
+                                    <div class="text-xs font-bold text-indigo-400 mb-1">First 30 Days</div>
+                                    <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50">
+                                        <div class="font-medium text-white text-sm mb-1">Foundation & Identity Rollout</div>
+                                        <div class="text-xs text-slate-400 flex items-center justify-between">
+                                            <span>Update primary web assets</span>
+                                            <span class="text-emerald-400"><i class="fa-solid fa-check"></i> Done</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Day 60 -->
+                                <div class="relative pl-6">
+                                    <div class="absolute w-4 h-4 rounded-full bg-brand-500 border-4 border-[#0F172A] -left-[9px] top-1 animate-pulse"></div>
+                                    <div class="text-xs font-bold text-brand-400 mb-1">Day 31 - 60</div>
+                                    <div class="bg-slate-800/80 rounded-lg p-3 border border-brand-500/30 shadow-[0_0_10px_rgba(139,92,246,0.1)]">
+                                        <div class="font-medium text-white text-sm mb-1">Content Engine Activation</div>
+                                        <div class="text-xs text-slate-400 flex items-center justify-between">
+                                            <span>Launch thought leadership series</span>
+                                            <span class="text-yellow-400">In Progress</span>
+                                        </div>
+                                        <!-- Mini progress bar -->
+                                        <div class="w-full bg-slate-900 rounded-full h-1.5 mt-2">
+                                            <div class="bg-brand-500 h-1.5 rounded-full" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Day 90 -->
+                                <div class="relative pl-6">
+                                    <div class="absolute w-4 h-4 rounded-full bg-slate-600 border-4 border-[#0F172A] -left-[9px] top-1"></div>
+                                    <div class="text-xs font-bold text-slate-400 mb-1">Day 61 - 90</div>
+                                    <div class="bg-slate-800/30 rounded-lg p-3 border border-slate-700/30 opacity-60">
+                                        <div class="font-medium text-white text-sm mb-1">Paid Acquisition Scaling</div>
+                                        <div class="text-xs text-slate-500">A/B test top performing organic content</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 7: Budget-Based Branding Planner -->
+        <section id="budget" class="py-24 relative overflow-hidden border-t border-slate-800/50">
+            <div class="glow-bg bottom-0 left-1/2 -translate-x-1/2 bg-fuchsia-500/10 h-[800px] w-[800px]"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2 reveal text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-semibold mb-6">
+                            <i class="fa-solid fa-sack-dollar"></i> Module 07
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4">Financial Efficiency</h2>
+                        <h3 class="text-xl text-green-300 font-medium mb-6">Budget-Based Branding Planner</h3>
+                        <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+                            Maximize every dollar, especially crucial for startups. Tell BrandPulse your total marketing budget, and our algorithmic planner allocates resources optimally across design assets, software tools, and targeted ad spend to maximize ROI.
+                        </p>
+                        
+                        <div class="glass p-5 rounded-xl border border-slate-700/50 mb-4 inline-block">
+                            <div class="text-sm text-slate-400 mb-2">Input Total Budget</div>
+                            <div class="text-3xl font-bold text-white flex items-center gap-2">
+                                $15,000 <i class="fa-solid fa-pen text-sm text-slate-500 cursor-pointer hover:text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2 w-full reveal">
+                        <div class="glass-card rounded-2xl p-6 relative flex flex-col sm:flex-row items-center gap-8">
+                            
+                            <!-- CSS Conic Gradient Pie Chart -->
+                            <div class="w-48 h-48 rounded-full conic-pie relative shadow-[0_0_30px_rgba(0,0,0,0.5)] flex-shrink-0">
+                                <!-- Donut hole -->
+                                <div class="absolute inset-4 bg-[#0F172A] rounded-full flex items-center justify-center flex-col shadow-inner">
+                                    <span class="text-xs text-slate-400 uppercase tracking-wider">Total</span>
+                                    <span class="text-lg font-bold text-white">$15K</span>
+                                </div>
+                            </div>
+
+                            <!-- Legend -->
+                            <div class="w-full space-y-4">
+                                <div class="flex items-center justify-between group">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-3 h-3 rounded-full bg-brand-500"></div>
+                                        <span class="text-sm text-slate-300 group-hover:text-white transition-colors">Content & Ads</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-white">45%</span>
+                                </div>
+                                <div class="flex items-center justify-between group">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                                        <span class="text-sm text-slate-300 group-hover:text-white transition-colors">Design Assets</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-white">30%</span>
+                                </div>
+                                <div class="flex items-center justify-between group">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-3 h-3 rounded-full bg-teal-500"></div>
+                                        <span class="text-sm text-slate-300 group-hover:text-white transition-colors">Software/Tools</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-white">15%</span>
+                                </div>
+                                <div class="flex items-center justify-between group">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-3 h-3 rounded-full bg-slate-500"></div>
+                                        <span class="text-sm text-slate-300 group-hover:text-white transition-colors">Buffer</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-white">10%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="cta" class="py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-brand-900/40 pointer-events-none"></div>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+                <h2 class="text-4xl md:text-6xl font-extrabold mb-6">Ready to Pulse Check Your Brand?</h2>
+                <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
+                    Join over 10,000 forward-thinking founders and marketers who are building the brands of tomorrow, today.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <button class="w-full sm:w-auto px-10 py-5 rounded-full bg-gradient-to-r from-brand-600 to-fuchsia-600 text-white font-bold text-lg hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(139,92,246,0.4)]">
+                        Start 14-Day Free Trial
+                    </button>
+                    <span class="text-sm text-slate-400">No credit card required.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-darker border-t border-slate-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                <div class="col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-6 h-6 rounded-md bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center">
+                            <i class="fa-solid fa-wave-square text-white text-[10px]"></i>
+                        </div>
+                        <span class="font-bold text-lg tracking-tight">BrandPulse <span class="text-brand-400">AI</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm max-w-xs mb-6">
+                        The ultimate AI ecosystem for generating, analyzing, and scaling modern brands.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-slate-500 hover:text-brand-400 transition-colors"><i class="fa-brands fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-slate-500 hover:text-brand-400 transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-slate-500 hover:text-brand-400 transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Modules</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#identity" class="hover:text-brand-400 transition-colors">Identity Gen</a></li>
+                        <li><a href="#analyzer" class="hover:text-brand-400 transition-colors">Competitor Intel</a></li>
+                        <li><a href="#content" class="hover:text-brand-400 transition-colors">Content Creator</a></li>
+                        <li><a href="#roadmap" class="hover:text-brand-400 transition-colors">Growth Planner</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Documentation</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">API Reference</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Community</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-xs text-center md:text-left">
+                    &copy; 2023 BrandPulse AI Inc. All rights reserved.
+                </p>
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    Systems Operational
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Mobile Menu Toggle ---
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu on link click
+            const mobileLinks = menu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+
+            // --- Scroll Animations (Intersection Observer) ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Trigger when 15% visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: Stop observing once revealed if you only want it to happen once
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+
+            // --- Navbar Blur/Background change on scroll ---
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-lg');
+                    navbar.style.background = 'rgba(15, 23, 42, 0.8)'; // Darker slate when scrolled
+                } else {
+                    navbar.classList.remove('shadow-lg');
+                    navbar.style.background = 'rgba(30, 41, 59, 0.4)'; // Original glass style
+                }
+            });
+        });
+    </script>
+</body>
+</html>
